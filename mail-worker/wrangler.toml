@@ -42,7 +42,6 @@ name = "ws"
 type = "durable_object_namespace"
 class_name = "MailHub"
 namespace_id = "97a0ab6198a3488996297d829c9e5f2d"
-# ...
 
 [[migrations]]
 tag = "v1"
