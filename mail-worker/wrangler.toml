@@ -1,19 +1,62 @@
-# ...
+name = "cloud-mail"
+main = "src/index.js"
+compatibility_date = "2025-06-04"
+keep_vars = true
 
-[[d1_databases]]
-binding = "db"
-database_id = "7c12c5b0-b3d6-48a7-a779-b27343537d44"
+[observability]
+enabled = true
+
+#[[d1_databases]]
+#binding = "db"			# D1 binding name; do not change
+#database_name = ""		# D1 database name
+#database_id = "7c12c5b0-b3d6-48a7-a779-b27343537d44"		# D1 database id
+
+#[[kv_namespaces]]
+#binding = "kv"			# KV binding name; do not change
+#id = "5c629684157d4418b3df2e8f79767050"					# KV namespace id
+
+#[[r2_buckets]]
+#binding = "r2"			# R2 binding name; do not change
+#bucket_name = ""		# R2 bucket name
+
+#[[send_email]]
+#name = "forward"			# Cloudflare Email Sending; used first if configured
 
 [[send_email]]
-name = "forward"
+name = "forward"		# Forward in-app mail to other verified addresses; not limited to one address
 
-[[kv_namespaces]]
-binding = "kv"
-id = "5c629684157d4418b3df2e8f79767050"
+[ai]
+binding = "ai"
 
-[[unsafe.bindings]]
+[assets]
+binding = "assets"		# Assets binding name; do not change
+directory = "./dist"	# Built Vue assets directory, default dist
+not_found_handling = "single-page-application"
+run_worker_first = [ "/api/*", "/oss/*", "/static/*", "/attachments/*", "/proxy", "/realtime" ]
+
+[triggers]
+crons = ["0 * * * *"]	# Hourly cron; resetDaySendCount only runs at UTC 0
+
+[[durable_objects.bindings]]
 name = "ws"
 type = "durable_object_namespace"
 class_name = "MailHub"
 namespace_id = "97a0ab6198a3488996297d829c9e5f2d"
 # ...
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["MailHub"]
+
+
+[vars]
+#ai_model = ""			# AI model; defaults to @cf/meta/llama-3.1-8b-instruct-fast
+#analysis_cache = false			# Enable analytics cache
+#orm_log = false			# SQL logging
+#domain = []				# Mail domains; multiple allowed, e.g. ["example1.com","example2.com"]
+#admin = ""					# Admin email, e.g. admin@example.com
+#password = ""				# Admin password; used on init if the admin user does not exist
+#jwt_secret = ""			# JWT secret; any random string
+
+[build]
+command = "pnpm --prefix ../mail-vue install && pnpm --prefix ../mail-vue run build"
