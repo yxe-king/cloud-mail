@@ -1,6 +1,4 @@
 # ...
-[ai]
-binding = "ai"
 
 [[d1_databases]]
 binding = "db"
