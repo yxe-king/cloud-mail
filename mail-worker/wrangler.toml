@@ -6,6 +6,41 @@ keep_vars = true
 [observability]
 enabled = true
 
+{
+  // ...
+  "ai": {
+    "binding": "ai"
+  },
+  "d1_databases": [
+    {
+      "binding": "db",
+      "database_id": "7c12c5b0-b3d6-48a7-a779-b27343537d44"
+    }
+  ],
+  "send_email": [
+    {
+      "name": "forward"
+    }
+  ],
+  "kv_namespaces": [
+    {
+      "binding": "kv",
+      "id": "5c629684157d4418b3df2e8f79767050"
+    }
+  ],
+  "unsafe": {
+    "bindings": [
+      {
+        "name": "ws",
+        "type": "durable_object_namespace",
+        "class_name": "MailHub",
+        "namespace_id": "97a0ab6198a3488996297d829c9e5f2d"
+      }
+    ]
+  },
+  // ...
+}
+
 #[[d1_databases]]
 #binding = "db"			# D1 binding name; do not change
 #database_name = ""		# D1 database name
